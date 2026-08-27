@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<title>CyberDemo - Simulación Phishing</title>
+
+<style>
+
+body{
+    margin:0;
+    background:#081525;
+    font-family:Arial;
+    color:white;
+}
+
+
+.container{
+
+width:90%;
+max-width:1000px;
+margin:auto;
+padding:30px;
+
+}
+
+
+h1{
+
+text-align:center;
+color:#00cec9;
+
+}
+
+
+.card{
+
+background:#132a46;
+padding:25px;
+border-radius:15px;
+margin-top:20px;
+box-shadow:0 0 15px black;
+
+}
+
+
+button{
+
+background:#00b894;
+color:white;
+border:0;
+padding:15px 25px;
+border-radius:8px;
+font-size:18px;
+cursor:pointer;
+
+}
+
+
+button:hover{
+
+background:#00cec9;
+
+}
+
+
+.correo{
+
+background:white;
+color:black;
+padding:20px;
+border-radius:10px;
+}
+
+
+.banco{
+
+background:#004c8c;
+padding:30px;
+border-radius:15px;
+text-align:center;
+
+}
+
+
+input{
+
+width:80%;
+padding:12px;
+margin:10px;
+border-radius:6px;
+border:none;
+
+}
+
+
+.panel{
+
+background:#050505;
+border:2px solid #00ff99;
+padding:20px;
+font-family:monospace;
+text-align:left;
+
+}
+
+
+.alerta{
+
+color:#ff7675;
+font-size:25px;
+
+}
+
+
+.ok{
+
+color:#00ff99;
+
+}
+
+
+.oculto{
+
+display:none;
+
+}
+
+
+
+</style>
+
+
+</head>
+
+
+
+<body>
+
+
+<div class="container">
+
+
+<h1>
+🛡️ CYBER DEMO
+</h1>
+
+
+<h2 style="text-align:center">
+
+Simulación educativa de Phishing
+
+</h2>
+
+
+
+<div class="card">
+
+
+<p>
+Esta demostración explica cómo un atacante utiliza ingeniería social para engañar a una persona.
+</p>
+
+
+<button onclick="inicio()">
+
+INICIAR ATAQUE SIMULADO
+
+</button>
+
+
+</div>
+
+
+
+<div id="contenido"></div>
+
+
+
+</div>
+
+
+
+<script>
+
+
+function inicio(){
+
+
+document.getElementById("contenido").innerHTML=`
+
+<div class="card">
+
+
+<h2>
+📧 Paso 1: Correo recibido
+</h2>
+
+
+<div class="correo">
+
+
+<b>De:</b>
+seguridad@recuperaciom.bcp
+
+<br><br>
+
+
+<b>Asunto:</b>
+Alerta de seguridad
+
+
+<br><br>
+
+
+Estimado cliente:
+
+<br><br>
+
+
+Detectamos un problema en su cuenta. Ingrese para verificar su identidad.
+
+
+
+<br><br>
+
+
+<button onclick="paginaBanco()">
+
+Validar cuenta
+
+</button>
+
+
+
+</div>
+
+
+</div>
+
+`;
+
+}
+
+
+
+
+function paginaBanco(){
+
+
+document.getElementById("contenido").innerHTML+=`
+
+<div class="card">
+
+
+<h2>
+🌐 Paso 2: Página oficial  |   https://www.viarecuperacionbcq.com/
+</h2>
+
+
+<div class="banco">
+
+
+<h1>
+🏦 LOGIN BCP 🏦
+</h1>
+
+
+<p>
+Portal de registro
+</p>
+
+
+<input id="usuario"
+placeholder="Usuario">
+
+
+<br>
+
+
+<input id="clave"
+type="password"
+placeholder="Contraseña">
+
+
+<br>
+
+
+<button onclick="primerIntento()">
+
+Ingresar
+
+</button>
+
+
+</div>
+
+
+</div>
+
+
+`;
+
+}
+
+
+
+
+function primerIntento(){
+
+
+let usuario=document.getElementById("usuario").value;
+
+
+if(usuario==""){
+
+usuario="usuario_demo";
+
+}
+
+
+
+document.getElementById("contenido").innerHTML+=`
+
+<div class="card">
+
+
+<h2 class="alerta">
+
+❌ Contraseña incorrecta
+
+</h2>
+
+
+<p>
+
+Por seguridad vuelva a ingresar sus datos.
+
+</p>
+
+
+
+<div class="banco">
+
+
+<input value="${usuario}"
+id="usuario2">
+
+
+<br>
+
+
+<input type="password"
+id="clave2"
+placeholder="Confirmar contraseña">
+
+
+<br>
+
+
+<button onclick="mostrarSimulacion()">
+
+Continuar
+
+</button>
+
+
+</div>
+
+
+</div>
+
+
+`;
+
+}
+
+
+
+
+function mostrarSimulacion(){
+
+
+let usuario=
+document.getElementById("usuario2").value;
+
+
+document.getElementById("contenido").innerHTML+=`
+
+<div class="card">
+
+
+<h2 class="ok">
+
+🖥 PANEL DEL CIBERDELINCUENTE
+
+(SIMULACIÓN)
+
+</h2>
+
+
+
+<div class="panel">
+
+
+Nueva actividad detectada...
+
+<br><br>
+
+
+---------------------------------
+
+<br>
+
+
+Usuario recibido:
+
+<br>
+
+${usuario}
+
+
+<br>
+
+
+---------------------------------
+
+<br><br>
+
+
+Intento registrado:
+
+<br>
+
+2
+
+
+<br><br>
+
+
+Estado:
+
+<br>
+
+Información capturada 
+
+
+<br><br>
+
+
+---------------------------------
+
+
+<br><br>
+
+
+Contraseña:
+
+<br>
+
+1: inproplast123
+<br>
+2. Inproplast123
+
+</div>
+
+
+</div>
+
+
+
+
+<div class="card">
+
+
+<h2>
+¿Qué ocurrió realmente?
+</h2>
+
+
+<p>
+
+
+En un ataque real:
+
+<br><br>
+
+
+1️⃣ La víctima recibe un correo falso.
+
+<br><br>
+
+2️⃣ Ingresa a una página controlada por el atacante.
+
+<br><br>
+
+3️⃣ La información puede viajar hacia un servidor del delincuente.
+
+<br><br>
+
+4️⃣ El atacante intenta usar esos datos.
+
+
+</p>
+
+
+
+<h2>
+¿Por qué funciona?
+</h2>
+
+
+<p>
+
+
+✔ Usa urgencia
+
+<br>
+
+✔ Copia diseños conocidos
+
+<br>
+
+✔ Genera confianza
+
+<br>
+
+✔ Aprovecha errores humanos
+
+
+</p>
+
+
+<h2>
+
+Cómo protegerse
+
+</h2>
+
+
+<p>
+
+
+✅ Revisar la dirección web
+
+<br>
+
+✅ No abrir links desde correos con un dominio extraño
+
+<br>
+
+✅ Revisar el remitente del correo
+
+<br>
+
+✅ No ingresar claves desde enlaces
+
+
+</p>
+
+
+</div>
+
+
+`;
+
+}
+
+
+
+</script>
+
+
+
+</body>
+
+</html>
